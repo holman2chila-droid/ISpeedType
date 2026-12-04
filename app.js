@@ -335,8 +335,7 @@
             hideAntiCheatWarning();
             const textsArray = textBank()[type];
             if (textsArray && textsArray.length > 0) {
-                const randomIndex = Math.floor(Math.random() * textsArray.length);
-                textInput.value = textsArray[randomIndex];
+                textInput.value = pickUnseenText(type, textsArray);
             }
         }
 
@@ -567,8 +566,30 @@
         const bank = textBank();
         const allCategories = Object.keys(bank);
         const randomCat = allCategories[Math.floor(Math.random() * allCategories.length)];
-        const categoryArray = bank[randomCat];
-        return categoryArray[Math.floor(Math.random() * categoryArray.length)];
+        return pickUnseenText(randomCat, bank[randomCat]);
+    }
+
+    // Selección "sin repetir": recuerda (en este navegador) qué textos de cada categoría e idioma
+    // ya salieron y no los vuelve a dar hasta haber pasado por todos. Así casi nunca se repite.
+    const SEEN_KEY = 'speedtype-seen-texts';
+    function pickUnseenText(category, arr) {
+        let seen = {};
+        try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { seen = {}; }
+        const key = window.I18N.lang + ':' + category;
+        let used = Array.isArray(seen[key]) ? seen[key].filter(i => Number.isInteger(i) && i < arr.length) : [];
+        let pool = [];
+        for (let i = 0; i < arr.length; i++) if (!used.includes(i)) pool.push(i);
+        if (pool.length === 0) {                       // ya salieron todos: se reinicia la vuelta
+            const last = used[used.length - 1];
+            used = [];
+            for (let i = 0; i < arr.length; i++) if (i !== last) pool.push(i);
+            if (pool.length === 0) pool = [0];
+        }
+        const idx = pool[Math.floor(Math.random() * pool.length)];
+        used.push(idx);
+        seen[key] = used;
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* sin almacenamiento */ }
+        return arr[idx];
     }
 
     // ===== Word Helpers for Word-by-Word typing =====

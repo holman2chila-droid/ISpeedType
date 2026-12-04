@@ -24,6 +24,7 @@
 - **Modo Aprendizaje** para aprender a colocar los dedos desde cero, en 6 niveles progresivos con teclado y manos guía.
 - **53 logros** repartidos en 6 categorías, con escalones graduales de dificultad.
 - **Panel de Estadísticas** con historial, gráficas, récords y tus teclas más falladas.
+- **Más de 870 textos de práctica** (426 en español y 445 en inglés) y un selector que no repite un texto hasta haber pasado por todos los de su categoría.
 - **Bilingüe: Español e Inglés** 🌎 con un selector accesible (ES / EN) en la cabecera. Cada idioma tiene sus propios textos de práctica, y en inglés la categoría «Sin tildes» pasa a ser «No apostrophes» (sin apóstrofos).
 - **5 temas visuales**: oscuro, claro, violeta, rosa y verde.
 - **Sin instalación ni servidores**: todo corre en tu navegador y tus datos se guardan en tu equipo.
