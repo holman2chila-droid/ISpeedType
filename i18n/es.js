@@ -150,6 +150,7 @@
     "ui.card-description": "Escribe o pega el texto que quieres practicar. Presiona <kbd>Enter</kbd> o el botón para comenzar.",
     "ui.typing-hint": "Si cometes un error, usa <kbd>Backspace</kbd> para borrar y corregir",
     "ui.footer-license": "Distribuido bajo la <a href=\"https://github.com/holman2chila-droid/ISpeedType/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">licencia MIT</a>. Software libre: úsalo, estúdialo y mejóralo.",
+    "ui.footer-version": "Versión {version} · Actualizado el {date}",
     "ui.footer-made-pre": "© 2026 ISpeedType. Hecho con",
     "fabbr.pinky": "M",
     "fabbr.ring": "A",

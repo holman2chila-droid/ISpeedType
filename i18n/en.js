@@ -136,6 +136,7 @@
     "ui.footer-h-tech": "Built with",
     "attr.footer-heart": "love",
     "ui.footer-nowrap": "by Holman Chila",
+    "ui.footer-version": "Version {version} · Updated {date}",
     "ui.footer-made-pre": "© 2026 ISpeedType. Made with",
     "ui.footer-license": "Released under the <a href=\"https://github.com/holman2chila-droid/ISpeedType/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT license</a>. Free software: use it, study it and make it better.",
     "ui.achievements-title": "Hall of Achievements",
