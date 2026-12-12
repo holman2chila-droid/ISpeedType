@@ -1,9 +1,10 @@
 /* Versión que se muestra en el pie de página.
-   Cada vez que publiques un cambio, actualiza estas dos líneas. */
+   Cada vez que publiques un cambio, actualiza estas dos líneas
+   y el número ?v= en index.html (si no, el navegador usa archivos viejos). */
 (function () {
     'use strict';
 
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
     const UPDATED = '2026-12-11'; // año-mes-día
 
     function render() {
