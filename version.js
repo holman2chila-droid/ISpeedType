@@ -4,7 +4,7 @@
 (function () {
     'use strict';
 
-    const VERSION = '1.1.0';
+    const VERSION = '1.1.1';
     const UPDATED = '2026-12-25'; // año-mes-día
 
     function render() {

@@ -56,9 +56,18 @@
         return s;
     }
 
+    // Cambia solo el texto: si el elemento tiene un icono (<svg>) dentro, se conserva.
+    function setText(el, text) {
+        const node = el.querySelector(':scope > svg') &&
+            Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+        if (!node) { el.textContent = text; return; }
+        const m = node.textContent.match(/^(\s*)[\s\S]*?(\s*)$/);
+        node.textContent = m[1] + text + m[2];
+    }
+
     function apply(root) {
         root = root || document;
-        root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+        root.querySelectorAll('[data-i18n]').forEach(el => { setText(el, t(el.dataset.i18n)); });
         root.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
         root.querySelectorAll('[data-i18n-attr]').forEach(el => {
             el.dataset.i18nAttr.split(';').forEach(pair => {

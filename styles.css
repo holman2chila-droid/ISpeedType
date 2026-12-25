@@ -2542,6 +2542,8 @@ body.deadzone-active .glass-card.typing-card {
 }
 
 .btn-tutor-start {
+    flex-shrink: 0;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 6px;
