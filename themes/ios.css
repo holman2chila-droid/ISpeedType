@@ -1,0 +1,237 @@
+/* ===================================================
+   ISpeedType — TEMA "iOS" (cristal)
+
+   Tema de color normal (data-theme="ios"), como Oscuro/Violeta/Rosa/Verde, pero con
+   estética de iPhone: fondo tipo wallpaper con manchas de color, tarjetas de cristal
+   translúcido (backdrop-filter), bordes finos con brillo, acento azul del sistema,
+   interruptores verdes, esquinas muy redondeadas y tipografía de Apple si existe
+   (San Francisco en dispositivos Apple; Inter en el resto).
+
+   Todo está acotado a [data-theme="ios"]: los demás temas no cambian.
+   =================================================== */
+
+[data-theme="ios"] {
+    --bg-primary: #0a0f2a;
+    --bg-secondary: #1b1e45;                    /* sólido: lo usan globos, pies de página y paneles */
+    --bg-card: rgba(255, 255, 255, 0.11);
+    --bg-card-hover: rgba(255, 255, 255, 0.16);
+    --bg-input: rgba(255, 255, 255, 0.09);
+
+    --text-primary: #ffffff;
+    --text-secondary: rgba(235, 235, 245, 0.74);
+    --text-muted: rgba(235, 235, 245, 0.52);
+
+    --accent-primary: #0a84ff;                  /* azul del sistema */
+    --accent-primary-hover: #409cff;
+    --accent-glow: rgba(10, 132, 255, 0.40);
+    --accent-secondary: #64d2ff;
+    --accent-secondary-glow: rgba(100, 210, 255, 0.25);
+
+    --color-correct: #30d158;
+    --color-correct-bg: rgba(48, 209, 88, 0.14);
+    --color-error: #ff453a;
+    --color-error-bg: rgba(255, 69, 58, 0.18);
+    --color-error-glow: rgba(255, 69, 58, 0.35);
+    --color-current: #ffd60a;
+    --color-current-bg: rgba(255, 214, 10, 0.18);
+    --color-pending: rgba(235, 235, 245, 0.42);
+
+    --border-color: rgba(255, 255, 255, 0.20);
+    --border-color-hover: rgba(255, 255, 255, 0.38);
+
+    --glow-1: rgba(10, 132, 255, 0.45);
+    --glow-2: rgba(191, 90, 242, 0.40);
+    --glow-3: rgba(255, 159, 10, 0.18);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-xl: 34px;
+
+    --ios-blur: blur(26px) saturate(180%);
+    --ios-shine: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    --ios-shadow: 0 10px 36px rgba(4, 6, 30, 0.38);
+}
+
+/* ---------- Fondo: wallpaper de iPhone ---------- */
+html[data-theme="ios"] body {
+    letter-spacing: -0.011em;
+    background-color: #0a0f2a;
+    background-image:
+        radial-gradient(62% 52% at 12% 8%,  rgba(10, 132, 255, 0.85), transparent 62%),
+        radial-gradient(58% 48% at 92% 18%, rgba(191, 90, 242, 0.75), transparent 62%),
+        radial-gradient(64% 52% at 84% 96%, rgba(255, 55, 95, 0.62), transparent 62%),
+        radial-gradient(52% 46% at 8% 92%,  rgba(255, 159, 10, 0.46), transparent 62%),
+        linear-gradient(160deg, #101a4a 0%, #1a1146 50%, #2a0f3a 100%);
+    background-attachment: fixed;
+}
+
+/* Las manchas fijas del tema base sobran: el wallpaper ya trae las suyas */
+html[data-theme="ios"] .bg-glow { display: none; }
+
+/* ---------- Cristal ---------- */
+[data-theme="ios"] .glass-card,
+[data-theme="ios"] .glass-card-mini {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07));
+    -webkit-backdrop-filter: var(--ios-blur);
+    backdrop-filter: var(--ios-blur);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--ios-shine), var(--ios-shadow);
+}
+
+[data-theme="ios"] .glass-card:hover { border-color: var(--border-color-hover); }
+
+/* El menú de temas flota sobre texto: cristal más oscuro para que se lea siempre */
+[data-theme="ios"] .theme-dropdown {
+    background: linear-gradient(145deg, rgba(58, 62, 128, 0.94), rgba(30, 28, 80, 0.96));
+    -webkit-backdrop-filter: var(--ios-blur);
+    backdrop-filter: var(--ios-blur);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: var(--ios-shine), 0 18px 50px rgba(4, 6, 30, 0.55);
+}
+
+/* Paneles internos (cada modo, el bloque de Online…): vidrio más sutil encima del cristal */
+[data-theme="ios"] .survival-mode-card,
+[data-theme="ios"] .asedio-entry-card,
+[data-theme="ios"] .tutor-entry-card,
+[data-theme="ios"] .online-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="ios"] .site-footer {
+    background: rgba(10, 12, 40, 0.38);
+    -webkit-backdrop-filter: var(--ios-blur);
+    backdrop-filter: var(--ios-blur);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Botones ---------- */
+[data-theme="ios"] .btn { border-radius: 999px; font-weight: 600; letter-spacing: -0.01em; }
+
+[data-theme="ios"] .btn-primary {
+    background: linear-gradient(180deg, #3d9bff 0%, #0a84ff 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 20px rgba(10, 132, 255, 0.45);
+}
+
+[data-theme="ios"] .btn-primary:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 26px rgba(10, 132, 255, 0.6);
+}
+
+[data-theme="ios"] .btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+[data-theme="ios"] .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+
+[data-theme="ios"] .btn-tutor-start {
+    background: linear-gradient(180deg, #3d9bff 0%, #0a84ff 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(10, 132, 255, 0.45);
+}
+
+/* ---------- Campos de texto ---------- */
+[data-theme="ios"] textarea,
+[data-theme="ios"] input[type="text"] {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+[data-theme="ios"] textarea::placeholder,
+[data-theme="ios"] input::placeholder { color: var(--text-muted); }
+
+[data-theme="ios"] textarea:focus,
+[data-theme="ios"] input[type="text"]:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.28);
+}
+
+/* ---------- Interruptores estilo iOS ---------- */
+[data-theme="ios"] .switch-toggle { width: 51px; height: 31px; }
+
+[data-theme="ios"] .slider {
+    background-color: rgba(120, 120, 128, 0.42);
+    border: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="ios"] .slider::before {
+    width: 27px;
+    height: 27px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Todos los modos usan el mismo verde de iOS al activarse (incluye .slider-fade, -storm, etc.) */
+html[data-theme="ios"] .switch-toggle input:checked + .slider[class] {
+    background-color: #30d158;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="ios"] .switch-toggle input:checked + .slider[class]::before {
+    transform: translateX(20px);
+    background-color: #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Elementos que en el tema base tienen colores propios ---------- */
+[data-theme="ios"] .countdown-overlay {
+    background: rgba(10, 12, 40, 0.62);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+}
+
+[data-theme="ios"] .ach-unlocked .ach-status-badge {
+    color: #30d158;
+    background: rgba(48, 209, 88, 0.2);
+}
+
+[data-theme="ios"] .ach-card-date svg { color: #30d158; }
+
+/* ---------- Ventanas (Logros, Estadísticas, Ayuda): cristal oscuro y legible sobre la página ---------- */
+[data-theme="ios"] .achievements-modal-overlay {
+    background: rgba(6, 8, 30, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+[data-theme="ios"] .achievements-panel.glass-card {
+    background: linear-gradient(145deg, rgba(58, 62, 128, 0.92), rgba(30, 28, 80, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: var(--ios-shine), 0 18px 50px rgba(4, 6, 30, 0.55);
+}
+
+/* ---------- Ayuda por modo (ayuda.js) ---------- */
+[data-theme="ios"] .ayuda-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.34);
+    color: #fff;
+}
+
+[data-theme="ios"] .ayuda-tip,
+[data-theme="ios"] .ayuda-panel {
+    background: linear-gradient(145deg, rgba(58, 62, 128, 0.9), rgba(30, 28, 80, 0.93));
+    -webkit-backdrop-filter: var(--ios-blur);
+    backdrop-filter: var(--ios-blur);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: var(--ios-shine), 0 18px 50px rgba(4, 6, 30, 0.5);
+}
+
+[data-theme="ios"] .ayuda-panel { border-radius: var(--radius-lg); }
+[data-theme="ios"] .ayuda-tipbox { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); }

@@ -4,8 +4,8 @@
 (function () {
     'use strict';
 
-    const VERSION = '1.1.1';
-    const UPDATED = '2026-12-25'; // año-mes-día
+    const VERSION = '1.2.0';
+    const UPDATED = '2026-12-27'; // año-mes-día
 
     function render() {
         const el = document.getElementById('footer-version');

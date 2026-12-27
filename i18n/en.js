@@ -12,6 +12,7 @@
     "ui.theme-violet": "Violet",
     "ui.theme-rose": "Rose",
     "ui.theme-green": "Green",
+    "ui.theme-ios": "iOS (glass)",
     "ui.immersive-title": "Immersive themes",
     "ui.immersive-graffiti": "Street graffiti",
     "ui.immersive-manga": "Manga battle",
